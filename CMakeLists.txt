@@ -16,7 +16,7 @@ add_compile_definitions(
 	DTRACE_PROBES_DISABLED # Darling doesn't do DTrace (yet?)
 )
 
-include(darling_bundle)
+include(osxie_bundle)
 include(versioner)
 
 versioner(perl "5.18;5.28" "5.18")
@@ -28,7 +28,7 @@ versioner(perl "5.18;5.28" "5.18")
 add_subdirectory(5.18)
 add_subdirectory(5.28)
 
-install(DIRECTORY "DSTROOT/" DESTINATION libexec/darling)
+install(DIRECTORY "DSTROOT/" DESTINATION libexec/osxie)
 
 set(DUMMIES
 	c2ph
@@ -73,5 +73,5 @@ set(DUMMIES
 )
 
 foreach(DUMMY IN LISTS DUMMIES)
-	install(PROGRAMS fix/dummy.pl DESTINATION libexec/darling/usr/bin RENAME "${DUMMY}")
+	install(PROGRAMS fix/dummy.pl DESTINATION libexec/osxie/usr/bin RENAME "${DUMMY}")
 endforeach()

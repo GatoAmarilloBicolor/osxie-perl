@@ -12,7 +12,7 @@ set(DYLIB_INSTALL_NAME "/System/Library/Perl/5.28/darwin-thread-multi-2level/COR
 set(DYLIB_CURRENT_VERSION "5.28.2")
 set(DYLIB_COMPAT_VERSION "5.28.0")
 
-add_darling_library(libperl5.28
+add_osxie_library(libperl5.28
 	perl/av.c
 	perl/caretx.c
 	perl/deb.c
@@ -72,13 +72,13 @@ set_target_properties(libperl5.28 PROPERTIES
 	OUTPUT_NAME "perl"
 )
 
-install(TARGETS libperl5.28 DESTINATION libexec/darling/System/Library/Perl/5.28/darwin-thread-multi-2level/CORE)
+install(TARGETS libperl5.28 DESTINATION libexec/osxie/System/Library/Perl/5.28/darwin-thread-multi-2level/CORE)
 
 #
 # perl executable
 #
 
-add_darling_executable(perl5.28
+add_osxie_executable(perl5.28
 	perl/perlmain.c
 )
 make_fat(perl5.28)
@@ -90,7 +90,7 @@ target_link_libraries(perl5.28
 	libperl5.28
 )
 
-install(TARGETS perl5.28 DESTINATION libexec/darling/usr/bin)
+install(TARGETS perl5.28 DESTINATION libexec/osxie/usr/bin)
 
 #
 # bundle helper function
@@ -107,7 +107,7 @@ function(add_bundle install_path version)
 	get_filename_component(bundle_name "${install_path}" NAME)
 	get_filename_component(dir_name "${install_path}" DIRECTORY)
 
-	add_darling_bundle("${name}" ${CMAKE_CURRENT_BINARY_DIR}/libperl.dylib ${sources})
+	add_osxie_bundle("${name}" ${CMAKE_CURRENT_BINARY_DIR}/libperl.dylib ${sources})
 
 	set_target_properties("${name}" PROPERTIES
 		PREFIX ""
@@ -126,7 +126,7 @@ function(add_bundle install_path version)
 		XS_VERSION="${version}"
 	)
 
-	install(TARGETS "${name}" DESTINATION "libexec/darling/System/Library/Perl/5.28/darwin-thread-multi-2level/auto/${dir_name}")
+	install(TARGETS "${name}" DESTINATION "libexec/osxie/System/Library/Perl/5.28/darwin-thread-multi-2level/auto/${dir_name}")
 endfunction()
 
 #

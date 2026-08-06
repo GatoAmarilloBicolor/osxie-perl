@@ -60,7 +60,7 @@
 
 #include <signal.h>
 
-#ifdef DARLING
+#if defined(DARLING) || defined(OSXIE)
 extern void _zero_posn_(PerlIO *fp);
 #endif
 
